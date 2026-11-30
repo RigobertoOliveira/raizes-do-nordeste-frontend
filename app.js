@@ -182,32 +182,27 @@
         const available = stock > 0;
         return `
         <article class="product-card ${available ? "" : "unavailable"}">
-          <div class="product-visual" style="background:${p.accent || "linear-gradient(135deg,#f4e8d3,#e09128)"};">
-            <div class="product-visual-badges">
+          <div>
+            <div class="product-top">
               <span class="pill ${p.seasonal ? "pill-accent" : ""}">${p.tag}</span>
               <span class="pill ${available ? "pill-success" : ""}">
-                ${available ? `Disponível (${stock})` : "Indisponível"}
+                ${available ? `Disponível (${stock})` : "Indisponível nesta unidade"}
               </span>
             </div>
-            <span class="product-emoji" aria-hidden="true">${p.icon || "🍽️"}</span>
+            <h3 class="product-title">${p.name}</h3>
+            <p class="product-desc">${p.description}</p>
+            <small style="color:var(--text-muted);">Preparo médio: ${p.prepTime}</small>
           </div>
-          <div class="product-body">
-            <div>
-              <h3 class="product-title">${p.name}</h3>
-              <p class="product-desc">${p.description}</p>
-              <span class="product-prep">Preparo médio: ${p.prepTime}</span>
-            </div>
-            <div class="product-footer">
-              <span class="price">${formatBRL(p.price)}</span>
-              <button
-                type="button"
-                class="btn btn-primary add-cart-btn"
-                data-id="${p.id}"
-                ${available ? "" : "disabled"}
-              >
-                ${available ? "+ Adicionar" : "Indisponível"}
-              </button>
-            </div>
+          <div class="product-footer">
+            <span class="price">${formatBRL(p.price)}</span>
+            <button
+              type="button"
+              class="btn btn-primary add-cart-btn"
+              data-id="${p.id}"
+              ${available ? "" : "disabled"}
+            >
+              ${available ? "+ Adicionar" : "Indisponível"}
+            </button>
           </div>
         </article>`;
       })
@@ -513,15 +508,9 @@
     }
 
     const tier = getLoyaltyTier(state.user.points);
-    const nextGoal = state.user.points < 150 ? 150 : state.user.points < 400 ? 400 : 400;
-    const progressPct = Math.min(100, Math.round((state.user.points / nextGoal) * 100));
     container.innerHTML = `
       <div class="alert alert-success">
         Olá, <strong>${state.user.name}</strong>! Você possui <strong>${state.user.points} pontos</strong> — Nível atual: <strong>${tier.name}</strong> (${tier.perk}).
-        <div class="loyalty-progress-wrap" aria-label="Progresso de fidelidade">
-          <div class="loyalty-progress-bar" style="width:${progressPct}%;"></div>
-        </div>
-        <small>${state.user.points >= 400 ? "Você atingiu o nível máximo Ouro!" : `Faltam ${nextGoal - state.user.points} pontos para o próximo nível.`}</small>
       </div>
       <h3>Recompensas Disponíveis</h3>
       <div class="menu-grid">
@@ -531,16 +520,14 @@
             const isSelected = state.selectedRewardId === r.id;
             return `
             <article class="product-card">
-              <div class="product-body">
-                <div>
-                  <span class="pill pill-accent">${r.cost} pontos</span>
-                  <h4 class="product-title" style="margin-top:8px;">${r.title}</h4>
-                  <p class="product-desc">Desconto de ${formatBRL(r.discountValue)} aplicado no próximo pedido.</p>
-                </div>
-                <button type="button" class="btn ${isSelected ? "btn-success" : "btn-primary"} redeem-btn" data-reward="${r.id}" ${canRedeem ? "" : "disabled"}>
-                  ${isSelected ? "Selecionada no Carrinho" : canRedeem ? "Usar no Próximo Pedido" : "Pontos Insuficientes"}
-                </button>
+              <div>
+                <span class="pill pill-accent">${r.cost} pontos</span>
+                <h4 class="product-title">${r.title}</h4>
+                <p class="product-desc">Desconto de ${formatBRL(r.discountValue)} aplicado no próximo pedido.</p>
               </div>
+              <button type="button" class="btn ${isSelected ? "btn-success" : "btn-primary"} redeem-btn" data-reward="${r.id}" ${canRedeem ? "" : "disabled"}>
+                ${isSelected ? "Selecionada no Carrinho" : canRedeem ? "Usar no Próximo Pedido" : "Pontos Insuficientes"}
+              </button>
             </article>`;
           })
           .join("")}
