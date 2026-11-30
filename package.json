@@ -1,0 +1,17 @@
+{
+  "name": "raizes-do-nordeste-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rede Raízes do Nordeste — Pedido Multicanal (Web, App e Totem)",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check data.js && node --check app.js",
+    "lint": "node --check server.js && node --check data.js && node --check app.js",
+    "test": "node --test server.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

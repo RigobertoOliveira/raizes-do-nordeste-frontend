@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4652096 — Projeto Multidisciplinar (Trilha Front-End) — Rede Raízes do Nordeste</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 22mm 18mm 20mm 22mm;
+    }
+
+    :root {
+      --uninter-navy: #14325c;
+      --uninter-gold: #e69d12;
+      --uninter-light: #f4f7fb;
+      --text: #1f242c;
+      --muted: #525d6b;
+      --border: #d5dce6;
+      --accent-soft: #fff8e7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: var(--text);
+      font-size: 10.5pt;
+      line-height: 1.5;
+      background: #ffffff;
+    }
+
+    /* Capa padrão UNINTER / ABNT */
+    .cover-page {
+      min-height: 252mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      page-break-after: always;
+      padding: 6mm 4mm 4mm;
+      position: relative;
+    }
+
+    .cover-top-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--uninter-gold);
+      padding-bottom: 10px;
+    }
+
+    .uninter-wordmark {
+      font-size: 20pt;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--uninter-navy);
+      text-align: left;
+    }
+
+    .uninter-wordmark small {
+      display: block;
+      font-size: 8.5pt;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+
+    .year-box {
+      background: #fce4b3;
+      color: var(--uninter-navy);
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 10pt;
+      line-height: 1.2;
+    }
+
+    .cover-center {
+      margin: auto 0;
+      padding: 14mm 4mm;
+    }
+
+    .cover-center .kicker {
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--uninter-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .cover-center h1 {
+      font-size: 22pt;
+      color: var(--uninter-navy);
+      margin: 0 0 10px;
+      line-height: 1.2;
+    }
+
+    .cover-center .subtitle {
+      font-size: 14pt;
+      font-weight: 700;
+      color: var(--uninter-gold);
+      margin: 0 0 24px;
+    }
+
+    .student-box {
+      margin: 22px auto 0;
+      max-width: 460px;
+      text-align: left;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--uninter-navy);
+      background: var(--uninter-light);
+      padding: 16px 20px;
+      border-radius: 6px;
+      font-size: 10.2pt;
+    }
+
+    .student-box p {
+      margin: 5px 0;
+    }
+
+    .cover-footer {
+      background: var(--uninter-navy);
+      color: #ffffff;
+      border-top: 5px solid var(--uninter-gold);
+      padding: 12px 18px;
+      font-size: 9.5pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Cabeçalho interno por seção */
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid var(--uninter-gold);
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      font-size: 8.5pt;
+      color: var(--uninter-navy);
+    }
+
+    .doc-header strong {
+      font-size: 10.5pt;
+      letter-spacing: 0.04em;
+    }
+
+    h2 {
+      font-size: 14pt;
+      color: var(--uninter-navy);
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 4px;
+      margin: 20px 0 10px;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 11.2pt;
+      color: var(--uninter-navy);
+      margin: 14px 0 6px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 9px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 4px 0 10px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+
+    .toc-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted #b7c2d0;
+      padding: 6px 0;
+      font-size: 10.5pt;
+    }
+
+    .toc-list li.sub {
+      padding-left: 18px;
+      font-size: 9.8pt;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 9pt;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--uninter-navy);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background: #f9fbfd;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid #e7c87e;
+      border-left: 4px solid var(--uninter-gold);
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 4px;
+      font-size: 9.6pt;
+    }
+
+    .links-box {
+      background: var(--uninter-light);
+      border: 1.5px solid var(--uninter-navy);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 12px 0;
+    }
+
+    .links-box a {
+      color: var(--uninter-navy);
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .diagram-box {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 10px 0 14px;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+
+    .diagram-caption {
+      font-size: 8.8pt;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 10px 0;
+    }
+
+    .evidence-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+
+    .evidence-card img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #e4e8ef;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .evidence-card .cap {
+      font-size: 8.8pt;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .uc-table th {
+      width: 24%;
+      background: #e9eff7;
+      color: var(--uninter-navy);
+    }
+
+    .tag-pass {
+      color: #1d5e3a;
+      font-weight: 700;
+    }
+
+    .ref-list p {
+      text-align: left;
+      padding-left: 0;
+      margin-bottom: 5px;
+      font-size: 8.8pt;
+      line-height: 1.38;
+    }
+
+    .callout-final {
+      margin-top: 8px;
+      padding: 8px 12px;
+      font-size: 8.7pt;
+      line-height: 1.38;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       CAPA (PADRÃO UNINTER / ABNT)
+       ========================================================= -->
+  <section class="cover-page">
+    <div class="cover-top-badge">
+      <div class="uninter-wordmark">
+        UNINTER
+        <small>Centro Universitário Internacional • Escola Superior Politécnica</small>
+      </div>
+      <div class="year-box">ANO<br />2026</div>
+    </div>
+
+    <div class="cover-center">
+      <div class="kicker">Projeto Multidisciplinar — Trilha: Front-End (Opção B)</div>
+      <h1>REDE “RAÍZES DO NORDESTE”</h1>
+      <div class="subtitle">Interface Multicanal (Web, App e Totem), Fidelização, Pagamento Desacoplado e Conformidade LGPD</div>
+
+      <div class="student-box">
+        <p><strong>Aluno:</strong> Rigoberto Oliveira Araujo Neto</p>
+        <p><strong>RU:</strong> 4652096</p>
+        <p><strong>Polo / Cidade:</strong> Rio Claro – SP</p>
+        <p><strong>Disciplina:</strong> Projeto Multidisciplinar (Trilha Front-End)</p>
+        <p><strong>Professor Responsável:</strong> Prof. Esp. Giuliano Lanes de Almeida</p>
+        <p><strong>Entrega Técnica:</strong> Opção B — Aplicação Web Estática (GitHub Pages)</p>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <span>Rio Claro – SP • 2026</span>
+      <span>Arquivo: 4652096_Projeto_Front_End.pdf</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SUMÁRIO
+       ========================================================= -->
+  <div class="doc-header">
+    <strong>UNINTER</strong>
+    <span>Projeto Multidisciplinar — Trilha Front-End • Rede Raízes do Nordeste</span>
+  </div>
+
+  <h2>SUMÁRIO</h2>
+  <ul class="toc-list">
+    <li><span>1. Introdução e Objetivos</span><span>3</span></li>
+    <li><span>2. Análise do Problema e Requisitos (RF e RNF)</span><span>3</span></li>
+    <li><span>3. Modelagem e Arquitetura da Interface</span><span>5</span></li>
+    <li class="sub"><span>3.1 Diagrama de Casos de Uso</span><span>5</span></li>
+    <li class="sub"><span>3.2 Descrição Detalhada de Caso de Uso (UC01)</span><span>5</span></li>
+    <li class="sub"><span>3.3 Diagrama da Jornada do Usuário</span><span>7</span></li>
+    <li class="sub"><span>3.4 Arquitetura Front-End e Decisões Técnicas</span><span>7</span></li>
+    <li><span>4. Wireframes de Baixa Fidelidade (Mobile, Desktop e Totem)</span><span>7</span></li>
+    <li><span>5. LGPD e Privacidade na Interface</span><span>8</span></li>
+    <li><span>6. Entrega Técnica (Links Públicos e Evidências da Aplicação)</span><span>9</span></li>
+    <li><span>7. Plano de Testes e Cenários de Validação</span><span>13</span></li>
+    <li><span>8. Conclusão</span><span>14</span></li>
+    <li><span>9. Referências (ABNT) e Nota de Transparência</span><span>14</span></li>
+  </ul>
+
+  <!-- =========================================================
+       1. INTRODUÇÃO E OBJETIVOS
+       ========================================================= -->
+  <div class="page-break"></div>
+  <div class="doc-header">
+    <strong>UNINTER</strong>
+    <span>Rigoberto Oliveira Araujo Neto (RU: 4652096) — Trilha Front-End</span>
+  </div>
+
+  <h2>1. Introdução e Objetivos</h2>
+  <p>
+    A rede de lanchonetes <strong>Raízes do Nordeste</strong> nasceu em Recife (PE) como um negócio familiar comandado por Dona Francisca e seus filhos, levando receitas regionais — como cuscuz recheado, tapioca, bolo de rolo e café passado na hora — para a rotina urbana. Com a expansão em modelo de franquias para capitais e cidades do interior, a operação passou a lidar com desafios simultâneos: múltiplos canais de atendimento (Web, Aplicativo Mobile e Totens de Autoatendimento), diferenças de cardápio e estoque entre unidades, programa de fidelização, pagamentos via provedores externos e exigências rigorosas da Lei Geral de Proteção de Dados (LGPD).
+  </p>
+  <p>
+    Este projeto foi desenvolvido na <strong>Trilha Front-End (Opção B — Codificação)</strong> com o objetivo de projetar, documentar e entregar uma interface web responsiva (<em>Mobile-First</em>) funcional que represente a jornada completa do cliente e a integração visual com a operação interna (Cozinha/KDS e Matriz), utilizando dados simulados (<em>Mock Data</em>) e publicação estática no GitHub Pages.
+  </p>
+
+  <h3>1.1 Principais Usuários e Atores do Ecossistema</h3>
+  <ul>
+    <li><strong>Cliente Final (Web, App e Totem):</strong> consulta o cardápio da unidade escolhida, monta o pedido, aplica cupons ou recompensas, solicita pagamento e acompanha o preparo até a retirada.</li>
+    <li><strong>Atendente e Cozinha (KDS):</strong> visualizam a fila unificada de pedidos originados em todos os canais, incluindo observações de preparo, e atualizam as etapas até a entrega.</li>
+    <li><strong>Gerente / Matriz (Franqueadora):</strong> acompanha faturamento consolidado por unidade e canal, bloqueios operacionais e a trilha de auditoria de eventos sensíveis (pagamentos, descontos e ações LGPD).</li>
+    <li><strong>Serviço de Pagamento Externo:</strong> recebe a solicitação desacoplada de cobrança e devolve aprovação ou negativa (ex.: código <code>EXT-402</code>), sem tráfego de dados de cartão no front-end.</li>
+  </ul>
+
+  <!-- =========================================================
+       2. ANÁLISE DO PROBLEMA E REQUISITOS
+       ========================================================= -->
+  <h2>2. Análise do Problema e Requisitos</h2>
+  <p>
+    A análise do estudo de caso revelou que o maior risco de experiência para a rede é a <strong>inconsistência entre canais e unidades</strong> — por exemplo, um cliente pedir um prato de cozinha completa em uma loja express ou perder o carrinho diante de uma falha momentânea do gateway de pagamento. Os requisitos abaixo foram priorizados para resolver esses gargalos desde a camada de interface.
+  </p>
+
+  <h3>2.1 Requisitos Funcionais (RF)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:9%;">Código</th>
+        <th style="width:24%;">Requisito</th>
+        <th>Descrição e Alinhamento ao Estudo de Caso</th>
+        <th style="width:12%;">Prioridade</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>RF01</strong></td>
+        <td>Multicanalidade explícita</td>
+        <td>Adaptar a interface entre Web (desktop/pick-up), App Mobile (coluna móvel + barra fixa de resumo) e Totem (áreas de toque ampliadas de 54px e fluxo anônimo rápido).</td>
+        <td>Alta</td>
+      </tr>
+      <tr>
+        <td><strong>RF02</strong></td>
+        <td>Cardápio dinâmico por unidade</td>
+        <td>Exibir estoque, regras e disponibilidade distintos entre Recife Matriz (cozinha completa), São Paulo Express (formato reduzido) e Caruaru (especial junino).</td>
+        <td>Alta</td>
+      </tr>
+      <tr>
+        <td><strong>RF03</strong></td>
+        <td>Busca e filtros de cardápio</td>
+        <td>Filtrar produtos por categoria e busca textual em tempo real, com sinalização clara de itens indisponíveis.</td>
+        <td>Alta</td>
+      </tr>
+      <tr>
+        <td><strong>RF04</strong></td>
+        <td>Carrinho e observações</td>
+        <td>Adicionar/remover itens respeitando o estoque local, registrar observações para a cozinha e calcular subtotal e descontos automaticamente.</td>
+        <td>Alta</td>
+      </tr>
+      <tr>
+        <td><strong>RF05</strong></td>
+        <td>Promoções e cupons</td>
+        <td>Exibir campanhas ativas e validar cupons promocionais (<code>RAIZES15</code>, <code>SAOJOAO10</code>) com retorno explícito em caso de código inválido.</td>
+        <td>Média</td>
+      </tr>
+      <tr>
+        <td><strong>RF06</strong></td>
+        <td>Cadastro e autenticação LGPD</td>
+        <td>Permitir cadastro com validação de campos, aceite obrigatório dos termos de privacidade, opt-in separado de marketing e opção de uso anônimo.</td>
+        <td>Alta</td>
+      </tr>
+      <tr>
+        <td><strong>RF07</strong></td>
+        <td>Fidelidade e recompensas</td>
+        <td>Acumular pontos em pedidos identificados, aplicar desconto progressivo por faixa (Bronze, Prata, Ouro) e permitir resgate de recompensas no carrinho.</td>
+        <td>Média</td>
+      </tr>
+      <tr>
+        <td><strong>RF08</strong></td>
+        <td>Pagamento externo desacoplado</td>
+        <td>Representar envio da solicitação ao gateway externo (Pix, Cartão tokenizado, Vale-Refeição) e tratar visualmente tanto aprovação quanto recusa/timeout (<code>EXT-402</code>).</td>
+        <td>Alta</td>
+      </tr>
+      <tr>
+        <td><strong>RF09</strong></td>
+        <td>Acompanhamento em tempo real</td>
+        <td>Exibir senha de retirada e linha de progresso em cinco etapas (Recebido → Pagamento Confirmado → Em Preparo → Pronto para Retirada → Entregue).</td>
+        <td>Alta</td>
+      </tr>
+      <tr>
+        <td><strong>RF10</strong></td>
+        <td>Operação KDS e Auditoria</td>
+        <td>Unificar a fila de preparo com filtros por unidade/canal, avanço de status sincronizado, indicadores consolidados da Matriz e trilha de auditoria.</td>
+        <td>Média</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>2.2 Requisitos Não Funcionais (RNF)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:9%;">Código</th>
+        <th style="width:22%;">Categoria</th>
+        <th>Especificação Técnica e Justificativa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>RNF01</strong></td>
+        <td>Mobile-First e Responsividade</td>
+        <td>CSS estruturado a partir de 1 coluna (mobile) escalando com breakpoints em 680px e 960px, com barra de carrinho fixa para uso com uma mão.</td>
+      </tr>
+      <tr>
+        <td><strong>RNF02</strong></td>
+        <td>Desempenho e Portabilidade</td>
+        <td>Arquitetura estática em HTML5, CSS3 e JS ES6+ sem bundles pesados, garantindo carregamento rápido em redes móveis e compatibilidade direta com GitHub Pages.</td>
+      </tr>
+      <tr>
+        <td><strong>RNF03</strong></td>
+        <td>Acessibilidade (WCAG AA)</td>
+        <td>HTML semântico, atributos ARIA (<code>role="dialog"</code>, <code>aria-live</code>, <code>aria-pressed</code>), contraste mínimo 4,5:1, foco visível e suporte à tecla <code>Esc</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>RNF04</strong></td>
+        <td>Privacidade by Design (LGPD)</td>
+        <td>Nenhum dado sensível de pagamento é trafegado ou persistido no cliente; consentimento granular, exportação JSON e anonimização imediata disponíveis na interface.</td>
+      </tr>
+      <tr>
+        <td><strong>RNF05</strong></td>
+        <td>Tolerância a Falhas no Fluxo</td>
+        <td>Em caso de falha no gateway externo ou limite de estoque, a interface preserva o carrinho, exibe aviso não bloqueante (toast) e permite nova tentativa imediata.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- =========================================================
+       3. MODELAGEM E ARQUITETURA DA INTERFACE
+       ========================================================= -->
+  <div class="page-break"></div>
+  <div class="doc-header">
+    <strong>UNINTER</strong>
+    <span>Modelagem — Casos de Uso, Jornada do Usuário e Arquitetura</span>
+  </div>
+
+  <h2>3. Modelagem e Arquitetura da Interface</h2>
+
+  <h3>3.1 Diagrama de Casos de Uso</h3>
+  <p>
+    O diagrama a seguir contempla os cinco atores definidos no roteiro oficial da disciplina (Cliente, Atendente, Cozinha, Gerente/Administrador e Sistema de Pagamento Externo) e suas principais interações com a plataforma.
+  </p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 390" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+      <!-- Fronteira do Sistema -->
+      <rect x="165" y="14" width="420" height="362" rx="10" fill="#f8fafd" stroke="#14325c" stroke-width="2" />
+      <text x="375" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#14325c">Sistema Multicanal — Rede Raízes do Nordeste</text>
+
+      <!-- Atores Esquerda -->
+      <!-- Cliente -->
+      <g stroke="#14325c" stroke-width="2" fill="none">
+        <circle cx="65" cy="95" r="12" />
+        <line x1="65" y1="107" x2="65" y2="142" />
+        <line x1="45" y1="120" x2="85" y2="120" />
+        <line x1="65" y1="142" x2="48" y2="168" />
+        <line x1="65" y1="142" x2="82" y2="168" />
+      </g>
+      <text x="65" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#14325c">Cliente</text>
+      <text x="65" y="198" text-anchor="middle" font-size="9" fill="#525d6b">(Web / App / Totem)</text>
+
+      <!-- Atendente -->
+      <g stroke="#14325c" stroke-width="2" fill="none">
+        <circle cx="65" cy="260" r="12" />
+        <line x1="65" y1="272" x2="65" y2="305" />
+        <line x1="45" y1="285" x2="85" y2="285" />
+        <line x1="65" y1="305" x2="48" y2="330" />
+        <line x1="65" y1="305" x2="82" y2="330" />
+      </g>
+      <text x="65" y="347" text-anchor="middle" font-size="11" font-weight="700" fill="#14325c">Atendente</text>
+
+      <!-- Atores Direita -->
+      <!-- Gateway Externo -->
+      <rect x="615" y="72" width="130" height="44" rx="6" fill="#fff8e7" stroke="#e69d12" stroke-width="2" />
+      <text x="680" y="91" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14325c">Sistema de Pagamento</text>
+      <text x="680" y="106" text-anchor="middle" font-size="9.5" fill="#525d6b">Externo (Gateway)</text>
+
+      <!-- Cozinha -->
+      <g stroke="#14325c" stroke-width="2" fill="none">
+        <circle cx="680" cy="170" r="11" />
+        <line x1="680" y1="181" x2="680" y2="210" />
+        <line x1="662" y1="193" x2="698" y2="193" />
+        <line x1="680" y1="210" x2="665" y2="232" />
+        <line x1="680" y1="210" x2="695" y2="232" />
+      </g>
+      <text x="680" y="247" text-anchor="middle" font-size="11" font-weight="700" fill="#14325c">Cozinha (KDS)</text>
+
+      <!-- Gerente / Admin -->
+      <g stroke="#14325c" stroke-width="2" fill="none">
+        <circle cx="680" cy="285" r="11" />
+        <line x1="680" y1="296" x2="680" y2="325" />
+        <line x1="662" y1="308" x2="698" y2="308" />
+        <line x1="680" y1="325" x2="665" y2="347" />
+        <line x1="680" y1="325" x2="695" y2="347" />
+      </g>
+      <text x="680" y="362" text-anchor="middle" font-size="11" font-weight="700" fill="#14325c">Gerente / Matriz</text>
+
+      <!-- Casos de Uso (Elipses) -->
+      <g fill="#ffffff" stroke="#14325c" stroke-width="1.5">
+        <ellipse cx="290" cy="72" rx="95" ry="20" />
+        <ellipse cx="290" cy="126" rx="95" ry="20" />
+        <ellipse cx="485" cy="96" rx="82" ry="20" />
+        <ellipse cx="290" cy="182" rx="95" ry="20" />
+        <ellipse cx="290" cy="236" rx="95" ry="20" />
+        <ellipse cx="485" cy="206" rx="82" ry="20" />
+        <ellipse cx="375" cy="292" rx="115" ry="20" />
+        <ellipse cx="375" cy="342" rx="125" ry="20" />
+      </g>
+
+      <g font-size="10" fill="#1f242c" text-anchor="middle" font-weight="600">
+        <text x="290" y="76">Consultar Cardápio por Unidade</text>
+        <text x="290" y="130">Realizar Pedido (UC01)</text>
+        <text x="485" y="93">Solicitar Pagamento</text>
+        <text x="485" y="106">Externo</text>
+        <text x="290" y="186">Gerenciar Privacidade (LGPD)</text>
+        <text x="290" y="240">Resgatar Fidelidade / Cupons</text>
+        <text x="485" y="203">Acompanhar / Atualizar</text>
+        <text x="485" y="216">Status do Pedido</text>
+        <text x="375" y="296">Gerenciar Fila da Cozinha e Retirada</text>
+        <text x="375" y="346">Consultar Relatórios e Auditoria</text>
+      </g>
+
+      <!-- Conexões -->
+      <g stroke="#4a5d75" stroke-width="1.4">
+        <line x1="88" y1="108" x2="195" y2="72" />
+        <line x1="88" y1="120" x2="195" y2="126" />
+        <line x1="88" y1="132" x2="195" y2="182" />
+        <line x1="88" y1="145" x2="195" y2="236" />
+        <line x1="88" y1="285" x2="260" y2="292" />
+        <line x1="567" y1="96" x2="615" y2="96" />
+        <line x1="567" y1="206" x2="658" y2="193" />
+        <line x1="490" y1="292" x2="658" y2="205" />
+        <line x1="500" y1="342" x2="658" y2="312" />
+      </g>
+
+      <!-- Include -->
+      <line x1="382" y1="118" x2="412" y2="106" stroke="#a93f1f" stroke-width="1.3" stroke-dasharray="4 3" />
+      <text x="404" y="130" font-size="8.5" fill="#a93f1f" font-weight="700">&lt;&lt;include&gt;&gt;</text>
+    </svg>
+    <div class="diagram-caption">Figura 1 — Diagrama de Casos de Uso da Plataforma Multicanal Rede Raízes do Nordeste.</div>
+  </div>
+
+  <h3>3.2 Descrição de Feature / Caso de Uso (Modelo UNINTER)</h3>
+  <table class="uc-table">
+    <tbody>
+      <tr>
+        <th>Identificação</th>
+        <td><strong>UC01 — Realizar Pedido e Solicitar Pagamento Externo</strong></td>
+      </tr>
+      <tr>
+        <th>Descrição</th>
+        <td>Permite ao cliente montar um pedido a partir do estoque da unidade ativa, aplicar cupons/recompensas, inserir observações e solicitar a cobrança de forma desacoplada a um gateway externo.</td>
+      </tr>
+      <tr>
+        <th>Ator Principal</th>
+        <td>Cliente (canais Web, App Mobile ou Totem de Autoatendimento).</td>
+      </tr>
+      <tr>
+        <th>Demais Atores</th>
+        <td>Sistema de Pagamento Externo (Gateway) e Cozinha (KDS).</td>
+      </tr>
+      <tr>
+        <th>Pré-condições</th>
+        <td>1. Unidade da rede selecionada pelo cliente.<br />2. Pelo menos um produto disponível adicionado ao carrinho.<br />3. Identificação cadastrada com consentimento LGPD (ou modo anônimo no Totem/visitante).</td>
+      </tr>
+      <tr>
+        <th>Pós-condições</th>
+        <td>1. Estoque local debitado na unidade selecionada.<br />2. Pedido inserido na fila KDS com senha de retirada.<br />3. Pontos de fidelidade creditados (se identificado) e evento registrado na trilha de auditoria.</td>
+      </tr>
+      <tr>
+        <th>Origem das Informações</th>
+        <td>1. Catálogo e estoque da unidade (<code>data.js</code> / estado local).<br />2. Dados da sessão do usuário e consentimentos LGPD.<br />3. Retorno assíncrono simulado do Gateway Externo (Aprovado ou <code>EXT-402</code>).</td>
+      </tr>
+      <tr>
+        <th>Fluxo Base</th>
+        <td>
+          1. Cliente seleciona a unidade e adiciona itens disponíveis ao carrinho [RN1].<br />
+          2. Cliente abre o modal do carrinho, confere quantidades e opcionalmente insere observações de preparo.<br />
+          3. Cliente opcionalmente aplica cupom promocional (<code>RAIZES15</code> ou <code>SAOJOAO10</code>) [RN2].<br />
+          4. Cliente escolhe o meio de pagamento externo (Pix, Cartão Tokenizado ou Vale-Refeição) e aciona a solicitação [RN3].<br />
+          5. Interface exibe aviso de comunicação com o provedor externo sem coletar dados de cartão.<br />
+          6. Gateway retorna aprovação; sistema gera código do pedido (<code>RDN-XXXX</code>) e senha de retirada, atualiza estoque, pontua fidelidade e redireciona para a aba <em>Acompanhar Pedido</em>.
+        </td>
+      </tr>
+      <tr>
+        <th>Fluxo Alternativo</th>
+        <td>
+          <strong>FA01 — Cliente não identificado (Web/App):</strong> ao solicitar pagamento sem sessão, o sistema abre o modal de cadastro/LGPD permitindo cadastrar-se ou continuar em modo anônimo.<br />
+          <strong>FA02 — Canal Totem:</strong> cria sessão anônima automaticamente por minimização de dados (LGPD).<br />
+          <strong>FA03 — Recusa / Timeout do Gateway (EXT-402):</strong> sistema exibe alerta claro informando que não houve cobrança, preserva o carrinho intacto para nova tentativa e registra o incidente na auditoria.
+        </td>
+      </tr>
+      <tr>
+        <th>Regras de Negócio</th>
+        <td>
+          <strong>RN1:</strong> Não é permitido exceder o estoque disponível da unidade nem manter itens ao trocar de loja.<br />
+          <strong>RN2:</strong> Cupons inválidos são rejeitados com feedback inline sem limpar os itens do carrinho.<br />
+          <strong>RN3:</strong> O front-end nunca armazena número de cartão, CVV ou senha bancária.<br />
+          <strong>RN4:</strong> Pedidos anônimos não acumulam pontos nem vinculam dados pessoais ao KDS.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- =========================================================
+       3.3 JORNADA DO USUÁRIO & ARQUITETURA
+       ========================================================= -->
+  <div class="page-break"></div>
+  <div class="doc-header">
+    <strong>UNINTER</strong>
+    <span>Jornada do Usuário, Arquitetura Front-End e Wireframes</span>
+  </div>
+
+  <h3>3.3 Diagrama da Jornada do Usuário</h3>
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 225" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+      <!-- Raias -->
+      <rect x="8" y="8" width="744" height="68" fill="#f8fafd" stroke="#d5dce6" />
+      <rect x="8" y="76" width="744" height="68" fill="#ffffff" stroke="#d5dce6" />
+      <rect x="8" y="144" width="744" height="72" fill="#fffaf0" stroke="#e7c87e" />
+
+      <text x="18" y="46" font-size="9.5" font-weight="700" fill="#14325c">Cliente</text>
+      <text x="18" y="114" font-size="9.5" font-weight="700" fill="#14325c">Interface</text>
+      <text x="18" y="184" font-size="9.5" font-weight="700" fill="#8f5400">Integrações</text>
+
+      <!-- Etapas Cliente -->
+      <g fill="#e8eff8" stroke="#14325c" stroke-width="1.3">
+        <rect x="92" y="20" width="96" height="42" rx="6" />
+        <rect x="208" y="20" width="102" height="42" rx="6" />
+        <rect x="330" y="20" width="108" height="42" rx="6" />
+        <rect x="458" y="20" width="124" height="42" rx="6" />
+        <rect x="602" y="20" width="136" height="42" rx="6" />
+      </g>
+      <g font-size="8.8" text-anchor="middle" fill="#1f242c" font-weight="600">
+        <text x="140" y="38">1. Escolhe canal</text>
+        <text x="140" y="51">e unidade</text>
+        <text x="259" y="38">2. Seleciona itens</text>
+        <text x="259" y="51">e observações</text>
+        <text x="384" y="38">3. Identifica-se</text>
+        <text x="384" y="51">(LGPD / Anônimo)</text>
+        <text x="520" y="38">4. Escolhe pagamento</text>
+        <text x="520" y="51">e confirma pedido</text>
+        <text x="670" y="38">5. Acompanha preparo</text>
+        <text x="670" y="51">e retira com senha</text>
+      </g>
+
+      <!-- Etapas Interface -->
+      <g fill="#f3f6fa" stroke="#526b8c" stroke-width="1.2">
+        <rect x="92" y="90" width="96" height="40" rx="6" />
+        <rect x="208" y="90" width="102" height="40" rx="6" />
+        <rect x="330" y="90" width="108" height="40" rx="6" />
+        <rect x="458" y="90" width="124" height="40" rx="6" />
+        <rect x="602" y="90" width="136" height="40" rx="6" />
+      </g>
+      <g font-size="8.4" text-anchor="middle" fill="#334155">
+        <text x="140" y="108">Filtra cardápio e</text>
+        <text x="140" y="120">regras da loja</text>
+        <text x="259" y="108">Valida estoque e</text>
+        <text x="259" y="120">cupons/descontos</text>
+        <text x="384" y="108">Registra aceite</text>
+        <text x="384" y="120">ou modo visitante</text>
+        <text x="520" y="108">Exibe aguardando</text>
+        <text x="520" y="120">retorno externo</text>
+        <text x="670" y="108">Atualiza stepper</text>
+        <text x="670" y="120">(5 etapas)</text>
+      </g>
+
+      <!-- Integrações -->
+      <g fill="#fff3d6" stroke="#c87c22" stroke-width="1.3">
+        <rect x="458" y="158" width="124" height="44" rx="6" />
+        <rect x="602" y="158" width="136" height="44" rx="6" />
+      </g>
+      <g font-size="8.4" text-anchor="middle" fill="#5c3605" font-weight="600">
+        <text x="520" y="177">Gateway Externo</text>
+        <text x="520" y="190">Aprovado ou EXT-402</text>
+        <text x="670" y="177">KDS Cozinha + Matriz</text>
+        <text x="670" y="190">Fila + Trilha Auditoria</text>
+      </g>
+
+      <!-- Setas horizontais -->
+      <g stroke="#14325c" stroke-width="1.5" fill="none">
+        <line x1="188" y1="41" x2="206" y2="41" />
+        <line x1="310" y1="41" x2="328" y2="41" />
+        <line x1="438" y1="41" x2="456" y2="41" />
+        <line x1="582" y1="41" x2="600" y2="41" />
+        <line x1="520" y1="130" x2="520" y2="156" stroke="#c87c22" />
+        <line x1="582" y1="180" x2="600" y2="180" stroke="#c87c22" />
+        <line x1="670" y1="156" x2="670" y2="132" stroke="#c87c22" />
+      </g>
+    </svg>
+    <div class="diagram-caption">Figura 2 — Diagrama da Jornada do Usuário com estados da interface e integrações externas.</div>
+  </div>
+
+  <h3>3.4 Arquitetura Front-End e Decisões Técnicas</h3>
+  <p>
+    Optou-se por <strong>HTML5 semântico, CSS3 (variáveis customizadas, Grid e Flexbox) e JavaScript ES6+ puro</strong> sem frameworks pesados ou etapa obrigatória de compilação. Essa decisão garante três vantagens diretas ao cenário do estudo de caso: (1) publicação imediata e confiável via <strong>GitHub Pages</strong> usando exclusivamente caminhos relativos (<code>styles.css</code>, <code>data.js</code>, <code>app.js</code> e <code>assets/img/</code>); (2) separação clara entre camada de dados mockados (<code>data.js</code>), apresentação (<code>index.html</code> e <code>styles.css</code>) e regras de estado/interação (<code>app.js</code>); e (3) baixo peso de carregamento em conexões móveis de clientes em horário de pico.
+  </p>
+  <p>
+    A identidade visual utiliza tons quentes e terrosos com bom contraste de leitura, faixa geométrica discreta no cabeçalho e tipografia combinando <em>Fraunces</em> (títulos) com <em>DM Sans</em> (interface e preços com alinhamento tabular). Todos os 12 itens do cardápio contam com fotografias locais otimizadas em <code>assets/img/</code>.
+  </p>
+
+  <!-- =========================================================
+       4. WIREFRAMES DE BAIXA FIDELIDADE
+       ========================================================= -->
+  <h2>4. Wireframes de Baixa Fidelidade</h2>
+  <p>
+    Os wireframes abaixo validam a arquitetura da informação e a adaptação responsiva <em>Mobile-First</em> nos três contextos de uso previstos pela rede (Desktop Web, Aplicativo Mobile e Totem de Autoatendimento).
+  </p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 270" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+      <!-- WIREFRAME DESKTOP -->
+      <rect x="10" y="10" width="330" height="245" rx="8" fill="#fcfcfd" stroke="#14325c" stroke-width="1.6" />
+      <text x="175" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#14325c">WEB DESKTOP (1440px — 3 Colunas)</text>
+      <rect x="20" y="36" width="310" height="16" fill="#2b3a4a" rx="2" />
+      <text x="175" y="47" text-anchor="middle" font-size="7.5" fill="#fff">Barra de Canal [Web | App | Totem] • LGPD</text>
+      <rect x="20" y="56" width="310" height="22" fill="#e9eff7" stroke="#9fb1c8" rx="2" />
+      <text x="175" y="70" text-anchor="middle" font-size="8" fill="#14325c">Marca | Abas (Cardápio, Status, Fidelidade, KDS) | Entrar + Carrinho</text>
+      <rect x="20" y="84" width="165" height="52" fill="#f3f5f8" stroke="#b9c6d6" rx="3" />
+      <text x="102" y="113" text-anchor="middle" font-size="8" fill="#525d6b">Hero Editorial + CTA</text>
+      <rect x="191" y="84" width="139" height="52" fill="#dde5ef" stroke="#b9c6d6" rx="3" />
+      <text x="260" y="113" text-anchor="middle" font-size="8" fill="#525d6b">Imagem Regional (16:9)</text>
+      <rect x="20" y="142" width="310" height="24" fill="#f3f5f8" stroke="#b9c6d6" rx="3" />
+      <text x="175" y="157" text-anchor="middle" font-size="8" fill="#525d6b">Seletor de Unidade + Regras + Busca/Categorias</text>
+      <rect x="20" y="172" width="98" height="72" fill="#ffffff" stroke="#9fb1c8" rx="3" />
+      <rect x="126" y="172" width="98" height="72" fill="#ffffff" stroke="#9fb1c8" rx="3" />
+      <rect x="232" y="172" width="98" height="72" fill="#ffffff" stroke="#9fb1c8" rx="3" />
+      <text x="69" y="211" text-anchor="middle" font-size="8" fill="#525d6b">Card Produto 1</text>
+      <text x="175" y="211" text-anchor="middle" font-size="8" fill="#525d6b">Card Produto 2</text>
+      <text x="281" y="211" text-anchor="middle" font-size="8" fill="#525d6b">Card Produto 3</text>
+
+      <!-- WIREFRAME APP MOBILE -->
+      <rect x="365" y="10" width="145" height="245" rx="14" fill="#fcfcfd" stroke="#14325c" stroke-width="1.8" />
+      <text x="437" y="28" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14325c">APP MOBILE (390px)</text>
+      <rect x="375" y="36" width="125" height="22" fill="#e9eff7" stroke="#9fb1c8" rx="2" />
+      <text x="437" y="50" text-anchor="middle" font-size="7.5" fill="#14325c">Header + Abas scroll</text>
+      <rect x="375" y="64" width="125" height="32" fill="#f3f5f8" stroke="#b9c6d6" rx="3" />
+      <text x="437" y="83" text-anchor="middle" font-size="7.5" fill="#525d6b">Unidade + Busca</text>
+      <rect x="375" y="102" width="125" height="54" fill="#ffffff" stroke="#9fb1c8" rx="3" />
+      <text x="437" y="132" text-anchor="middle" font-size="7.8" fill="#525d6b">Card 1 (Coluna única)</text>
+      <rect x="375" y="162" width="125" height="52" fill="#ffffff" stroke="#9fb1c8" rx="3" />
+      <text x="437" y="191" text-anchor="middle" font-size="7.8" fill="#525d6b">Card 2 (Coluna única)</text>
+      <rect x="375" y="220" width="125" height="24" fill="#14325c" rx="4" />
+      <text x="437" y="235" text-anchor="middle" font-size="7.5" fill="#fff">Barra Fixa: Ver Pedido</text>
+
+      <!-- WIREFRAME TOTEM -->
+      <rect x="535" y="10" width="215" height="245" rx="8" fill="#fcfcfd" stroke="#14325c" stroke-width="1.6" />
+      <text x="642" y="28" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14325c">TOTEM AUTOATENDIMENTO</text>
+      <rect x="545" y="36" width="195" height="24" fill="#fff8e7" stroke="#e69d12" rx="3" />
+      <text x="642" y="51" text-anchor="middle" font-size="7.8" fill="#7c4508">Hero oculto • Foco em toque rápido</text>
+      <rect x="545" y="66" width="195" height="30" fill="#e9eff7" stroke="#9fb1c8" rx="3" />
+      <text x="642" y="84" text-anchor="middle" font-size="8" fill="#14325c">Botões e Filtros ampliados (54px)</text>
+      <rect x="545" y="104" width="93" height="86" fill="#ffffff" stroke="#9fb1c8" rx="4" />
+      <rect x="647" y="104" width="93" height="86" fill="#ffffff" stroke="#9fb1c8" rx="4" />
+      <text x="591" y="150" text-anchor="middle" font-size="8" fill="#525d6b">Item Toque Fácil</text>
+      <text x="693" y="150" text-anchor="middle" font-size="8" fill="#525d6b">Item Toque Fácil</text>
+      <rect x="545" y="198" width="195" height="44" fill="#e4f0ea" stroke="#2b5946" rx="4" />
+      <text x="642" y="218" text-anchor="middle" font-size="8" font-weight="700" fill="#2b5946">Checkout Anônimo Automático</text>
+      <text x="642" y="231" text-anchor="middle" font-size="7.4" fill="#2b5946">(Minimização de dados LGPD)</text>
+    </svg>
+    <div class="diagram-caption">Figura 3 — Wireframes de baixa fidelidade contemplando Desktop Web, App Mobile e Totem.</div>
+  </div>
+
+  <!-- =========================================================
+       5. LGPD E PRIVACIDADE NA INTERFACE
+       ========================================================= -->
+  <h2>5. LGPD e Privacidade na Interface</h2>
+  <p>
+    Em conformidade com a <strong>Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018)</strong> e com a diretriz do estudo de caso (<em>“Conhecer o cliente é importante, mas respeitar sua privacidade é obrigatório”</em>), a privacidade foi incorporada diretamente aos fluxos de tela:
+  </p>
+  <ul>
+    <li><strong>Transparência imediata:</strong> banner inferior inicial informando que o armazenamento local (<code>localStorage</code>) guarda apenas preferências da sessão e que dados bancários nunca são persistidos.</li>
+    <li><strong>Consentimento granular (Art. 7º):</strong> no modal de cadastro, o aceite da Política de Privacidade (obrigatório para identificação do pedido e fidelidade) é desacoplado do consentimento de campanhas de marketing (opcional e desmarcado por padrão).</li>
+    <li><strong>Minimização de dados:</strong> suporte explícito a compra como visitante no Web/App e fluxo anônimo automático no canal Totem.</li>
+    <li><strong>Direitos do titular (Art. 18):</strong> Central de Privacidade acessível no topo de todas as telas com revogação instantânea de marketing, exportação dos dados em formato JSON e botão de anonimização/exclusão imediata, gerando registro na trilha de auditoria da Matriz.</li>
+    <li><strong>Segurança em pagamentos:</strong> o checkout informa explicitamente o desacoplamento com o gateway externo, sem campos de cartão no front-end.</li>
+  </ul>
+
+  <!-- =========================================================
+       6. ENTREGA TÉCNICA E EVIDÊNCIAS
+       ========================================================= -->
+  <div class="page-break"></div>
+  <div class="doc-header">
+    <strong>UNINTER</strong>
+    <span>Entrega Técnica (Opção B) — Links Públicos e Evidências Visuais</span>
+  </div>
+
+  <h2>6. Entrega Técnica e Evidências da Aplicação</h2>
+  <p>
+    A aplicação codificada (Opção B) está publicada de forma pública e gratuita no <strong>GitHub Pages</strong>, com código-fonte aberto no repositório Git abaixo:
+  </p>
+
+  <div class="links-box">
+    <p><strong>URL da Aplicação Publicada (GitHub Pages):</strong><br />
+      <a href="https://rigobertooliveira.github.io/raizes-do-nordeste-frontend/">https://rigobertooliveira.github.io/raizes-do-nordeste-frontend/</a>
+    </p>
+    <p style="margin-bottom:0;"><strong>URL do Repositório Público (GitHub):</strong><br />
+      <a href="https://github.com/RigobertoOliveira/raizes-do-nordeste-frontend">https://github.com/RigobertoOliveira/raizes-do-nordeste-frontend</a>
+    </p>
+  </div>
+
+  <div class="screenshot-grid">
+    <div class="evidence-card">
+      <img src="evidencias/01-web-cardapio.png" alt="Tela principal Web com hero regional, seletor de unidade, campanhas e cardápio" />
+      <div class="cap"><strong>Evidência 1 — Canal Web (Cardápio Dinâmico):</strong> cabeçalho multicanal, faixa regional em ladrilho, apresentação editorial, seleção de unidade e campanhas ativas.</div>
+    </div>
+
+    <div class="evidence-card">
+      <img src="evidencias/02-app-mobile.png" alt="Simulação do canal App Mobile com layout em coluna única e barra fixa de resumo do pedido" />
+      <div class="cap"><strong>Evidência 2 — Canal App Mobile (Mobile-First):</strong> adaptação para coluna mobile, estoque sazonal ativo na unidade Caruaru e barra inferior fixa de acesso ao carrinho.</div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+  <div class="doc-header">
+    <strong>UNINTER</strong>
+    <span>Evidências Visuais — Checkout, Acompanhamento e Operação KDS/Matriz</span>
+  </div>
+
+  <div class="screenshot-grid">
+    <div class="evidence-card">
+      <img src="evidencias/03-carrinho-pagamento.png" alt="Modal de carrinho com observações para cozinha, cupom aplicado e pagamento externo desacoplado" />
+      <div class="cap"><strong>Evidência 3 — Carrinho e Pagamento Externo Desacoplado:</strong> observações para a cozinha, cupom <code>RAIZES15</code> aplicado, resumo financeiro e simulação de aprovação ou recusa externa.</div>
+    </div>
+
+    <div class="evidence-card">
+      <img src="evidencias/04-acompanhar-pedido.png" alt="Tela de acompanhamento de pedido com senha de retirada e stepper de cinco etapas" />
+      <div class="cap"><strong>Evidência 4 — Acompanhamento do Pedido em Tempo Real:</strong> confirmação do gateway, senha de retirada gerada, observações registradas e linha de progresso de 5 etapas.</div>
+    </div>
+
+    <div class="evidence-card">
+      <img src="evidencias/05-operacao-kds-matriz.png" alt="Painel Operacional com KPIs da Matriz, filtros de fila KDS, avanço de etapas e trilha de auditoria" />
+      <div class="cap"><strong>Evidência 5 — Operação (Cozinha KDS &amp; Painel da Matriz):</strong> faturamento consolidado, filtros por unidade e canal, fila unificada com avanço direto de status e trilha de auditoria.</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7. PLANO DE TESTES E CENÁRIOS DE VALIDAÇÃO
+       ========================================================= -->
+  <div class="page-break"></div>
+  <div class="doc-header">
+    <strong>UNINTER</strong>
+    <span>Plano de Testes e Cenários de Validação da Interface</span>
+  </div>
+
+  <h2>7. Plano de Testes e Cenários de Validação</h2>
+  <p>
+    A estratégia de validação combina <strong>testes funcionais de fluxo completo</strong>, <strong>testes de usabilidade e responsividade</strong> (desktop 1440px, mobile 390px e canal Totem), <strong>verificação de privacidade LGPD</strong> e <strong>testes negativos de integração com gateway externo e validação de formulários</strong>. A tabela abaixo apresenta 12 cenários executados e validados na aplicação.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:7%;">ID</th>
+        <th style="width:12%;">Tipo</th>
+        <th style="width:20%;">Cenário</th>
+        <th style="width:27%;">Entradas / Passos</th>
+        <th style="width:25%;">Saída Esperada</th>
+        <th style="width:9%;">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>CT01</strong></td>
+        <td>Positivo / Funcional</td>
+        <td>Alternância multicanal</td>
+        <td>Alternar no topo entre Web, App Mobile e Totem.</td>
+        <td>Layout adapta largura (460px no App), oculta hero e amplia botões para 54px no Totem.</td>
+        <td class="tag-pass">Passou</td>
+      </tr>
+      <tr>
+        <td><strong>CT02</strong></td>
+        <td>Positivo / Regra de Negócio</td>
+        <td>Cardápio dinâmico (SP Express)</td>
+        <td>Selecionar unidade <em>São Paulo — Express</em>.</td>
+        <td><em>Escondidinho</em> aparece como indisponível com botão desabilitado; itens rápidos permanecem ativos.</td>
+        <td class="tag-pass">Passou</td>
+      </tr>
+      <tr>
+        <td><strong>CT03</strong></td>
+        <td>Positivo / Sazonalidade</td>
+        <td>Cardápio sazonal (Caruaru)</td>
+        <td>Selecionar unidade <em>Caruaru — Polo Cultural</em>.</td>
+        <td><em>Pamonha</em> e <em>Canjica</em> mudam para disponíveis com estoque local e botão ativo.</td>
+        <td class="tag-pass">Passou</td>
+      </tr>
+      <tr>
+        <td><strong>CT04</strong></td>
+        <td>Negativo / Estoque</td>
+        <td>Limite de estoque local</td>
+        <td>Tentar adicionar unidades acima do estoque disponível do produto.</td>
+        <td>Sistema bloqueia acréscimo e exibe toast de erro informando o limite da unidade.</td>
+        <td class="tag-pass">Passou</td>
+      </tr>
+      <tr>
+        <td><strong>CT05</strong></td>
+        <td>Negativo / Troca de Unidade</td>
+        <td>Inconsistência ao trocar loja</td>
+        <td>Adicionar item em Recife e mudar unidade para Caruaru.</td>
+        <td>Carrinho é esvaziado para evitar itens inexistentes e exibe notificação explicativa.</td>
+        <td class="tag-pass">Passou</td>
+      </tr>
+      <tr>
+        <td><strong>CT06</strong></td>
+        <td>Negativo / Cupom</td>
+        <td>Cupom promocional inválido</td>
+        <td>Digitar <code>INVALIDO</code> no carrinho e clicar em <em>Aplicar</em>.</td>
+        <td>Exibe erro inline informando cupons válidos sem zerar os itens do pedido.</td>
+        <td class="tag-pass">Passou</td>
+      </tr>
+      <tr>
+        <td><strong>CT07</strong></td>
+        <td>Positivo / Promoção</td>
+        <td>Cupom válido + observação</td>
+        <td>Aplicar <code>RAIZES15</code> e preencher observação para a cozinha.</td>
+        <td>Desconto de 15% abatido no total e observação vinculada ao pedido.</td>
+        <td class="tag-pass">Passou</td>
+      </tr>
+      <tr>
+        <td><strong>CT08</strong></td>
+        <td>Negativo / LGPD</td>
+        <td>Cadastro sem aceite obrigatório</td>
+        <td>Preencher nome e e-mail, deixar termos LGPD desmarcados e enviar.</td>
+        <td>Envio bloqueado com mensagem explícita exigindo consentimento da Política de Privacidade.</td>
+        <td class="tag-pass">Passou</td>
+      </tr>
+      <tr>
+        <td><strong>CT09</strong></td>
+        <td>Negativo / Integração</td>
+        <td>Recusa do gateway externo</td>
+        <td>Acionar <em>Simular falha / recusa do gateway externo</em> no checkout.</td>
+        <td>Exibe alerta <code>EXT-402</code>, mantém o carrinho intacto e registra falha na auditoria.</td>
+        <td class="tag-pass">Passou</td>
+      </tr>
+      <tr>
+        <td><strong>CT10</strong></td>
+        <td>Positivo / Integração</td>
+        <td>Aprovação externa + KDS</td>
+        <td>Acionar <em>Simular aprovação</em> no Totem (modo anônimo).</td>
+        <td>Gera pedido <code>RDN-XXXX</code>, senha de retirada, debita estoque e insere na fila KDS.</td>
+        <td class="tag-pass">Passou</td>
+      </tr>
+      <tr>
+        <td><strong>CT11</strong></td>
+        <td>Positivo / Operação</td>
+        <td>Sincronização KDS e Status</td>
+        <td>Avançar etapa do pedido na aba <em>Operação (KDS &amp; Matriz)</em>.</td>
+        <td>Status atualizado na tabela, sincronizado no stepper do cliente e registrado na auditoria.</td>
+        <td class="tag-pass">Passou</td>
+      </tr>
+      <tr>
+        <td><strong>CT12</strong></td>
+        <td>Positivo / LGPD</td>
+        <td>Exportação e anonimização</td>
+        <td>Abrir <em>Privacidade &amp; LGPD</em>, exportar JSON e clicar em <em>Anonimizar</em>.</td>
+        <td>Exibe JSON da sessão; após anonimizar, limpa usuário e registra evento na trilha LGPD.</td>
+        <td class="tag-pass">Passou</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- =========================================================
+       8. CONCLUSÃO & 9. REFERÊNCIAS
+       ========================================================= -->
+  <h2>8. Conclusão</h2>
+  <p>
+    O desenvolvimento deste projeto permitiu traduzir um estudo de caso complexo de franquia de alimentação em uma interface coerente, acessível e alinhada às restrições reais de negócio. A principal lição aprendida foi que o valor do Front-End em sistemas multicanal não está apenas na aparência, mas na clareza das regras de negócio refletidas na tela: evitar que o usuário selecione itens fora de estoque, proteger o carrinho diante de falhas externas de pagamento, sincronizar a experiência do cliente com a fila da cozinha e tornar a LGPD compreensível e acionável.
+  </p>
+  <p>
+    Como evolução natural para integração com as trilhas de Back-End e Qualidade de Software, a arquitetura modular adotada facilita substituir o arquivo <code>data.js</code> e a persistência em <code>localStorage</code> por chamadas REST/WebSocket autenticadas, integrando webhooks reais de pagamento, controle transacional de estoque em banco de dados e suíte automatizada E2E em pipeline CI/CD.
+  </p>
+
+  <h2>9. Referências (ABNT)</h2>
+  <div class="ref-list">
+    <p>BRASIL. <strong>Lei nº 13.709, de 14 de agosto de 2018</strong>. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: nov. 2026.</p>
+    <p>MDN WEB DOCS. <strong>HTML, CSS and JavaScript Documentation &amp; ARIA Practices</strong>. Mozilla Foundation, 2026. Disponível em: https://developer.mozilla.org/. Acesso em: nov. 2026.</p>
+    <p>NIELSEN, Jakob. <strong>10 Usability Heuristics for User Interface Design</strong>. Nielsen Norman Group, 2024. Disponível em: https://www.nngroup.com/articles/ten-usability-heuristics/. Acesso em: nov. 2026.</p>
+    <p>PRESSMAN, Roger S.; MAXIM, Bruce R. <strong>Engenharia de Software: uma abordagem profissional</strong>. 9. ed. Porto Alegre: AMGH, 2021.</p>
+    <p>SOMMERVILLE, Ian. <strong>Engenharia de Software</strong>. 10. ed. São Paulo: Pearson Education do Brasil, 2019.</p>
+    <p>W3C. <strong>Web Content Accessibility Guidelines (WCAG) 2.1</strong>. World Wide Web Consortium, 2023. Disponível em: https://www.w3.org/TR/WCAG21/. Acesso em: nov. 2026.</p>
+  </div>
+
+  <div class="callout callout-final">
+    <strong>Nota de Transparência — Ferramentas de Apoio:</strong> Durante a organização estrutural, revisão ortográfica e refinamento visual deste projeto, foram utilizadas ferramentas de apoio computacional sob supervisão, validação funcional e revisão autoral do estudante Rigoberto Oliveira Araujo Neto (RU: 4652096), conforme autorização institucional aplicável. Todos os fluxos, requisitos, testes e artefatos publicados foram revisados e validados antes da entrega.
+  </div>
+
+</body>
+</html>

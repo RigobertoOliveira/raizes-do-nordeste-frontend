@@ -3,21 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rede Raízes do Nordeste — Plataforma multicanal (Web, App e Totem) com cardápio por unidade, fidelidade, pagamento desacoplado e conformidade LGPD." />
   <title>Rede Raízes do Nordeste — Pedido Multicanal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="channel-web">
   <div class="app-shell">
-    <!-- Barra superior de simulação multicanal (App / Web / Totem) -->
+    <!-- Barra superior de simulação multicanal (Web / App / Totem) -->
     <div class="channel-bar" role="region" aria-label="Seletor de canal de atendimento">
       <div class="container channel-bar-inner">
-        <div class="channel-switcher">
-          <span><strong>Canal ativo:</strong></span>
-          <button type="button" class="channel-btn active" data-channel="web">Web (Navegador)</button>
-          <button type="button" class="channel-btn" data-channel="app">App Mobile</button>
-          <button type="button" class="channel-btn" data-channel="totem">Totem Autoatendimento</button>
+        <div class="channel-switcher" role="group" aria-label="Alternar canal">
+          <span class="channel-label">Canal ativo:</span>
+          <button type="button" class="channel-btn active" data-channel="web" aria-pressed="true">Web</button>
+          <button type="button" class="channel-btn" data-channel="app" aria-pressed="false">App Mobile</button>
+          <button type="button" class="channel-btn" data-channel="totem" aria-pressed="false">Totem</button>
         </div>
-        <button type="button" class="channel-btn" id="openPrivacyBtn">Privacidade &amp; LGPD</button>
+        <button type="button" class="channel-privacy-link" id="openPrivacyBtn">Privacidade &amp; LGPD</button>
       </div>
     </div>
 
@@ -25,56 +29,97 @@
     <header class="main-header">
       <div class="container header-inner">
         <div class="brand">
-          <div class="brand-mark" aria-hidden="true">RN</div>
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="14" r="6" fill="#E8A94B" />
+              <path d="M20 4V6.5M12.5 7.5L14.2 9.2M27.5 7.5L25.8 9.2" stroke="#E8A94B" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M20 34V18M20 26C16.5 26 14 23.8 14 20.5V19M20 23.5C23.5 23.5 26 21.5 26 18.2V17" stroke="#FFFDF9" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M9 34H31" stroke="#E8A94B" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
           <div>
             <h1 class="brand-title">Raízes do Nordeste</h1>
             <p class="brand-sub" id="channelSubtitle">Plataforma Web • Retirada Rápida (Pick-up)</p>
           </div>
         </div>
 
+        <nav class="view-tabs" aria-label="Seções do sistema">
+          <button type="button" class="tab-btn active" data-tab="menu">Cardápio</button>
+          <button type="button" class="tab-btn" data-tab="status">Acompanhar Pedido</button>
+          <button type="button" class="tab-btn" data-tab="loyalty">Fidelidade</button>
+          <button type="button" class="tab-btn" data-tab="ops">Operação (KDS &amp; Matriz)</button>
+        </nav>
+
         <div class="header-actions">
-          <button type="button" class="btn btn-secondary" id="authBtn">Entrar / Cadastrar</button>
+          <button type="button" class="btn btn-secondary" id="authBtn">Entrar</button>
           <button type="button" class="btn btn-primary" id="openCartBtn">
             Carrinho <span class="badge-count" id="cartCount">0</span>
           </button>
         </div>
       </div>
-
-      <!-- Abas de navegação do ecossistema -->
-      <nav class="view-tabs container" aria-label="Seções do sistema">
-        <button type="button" class="tab-btn active" data-tab="menu">Cardápio da Unidade</button>
-        <button type="button" class="tab-btn" data-tab="status">Acompanhar Pedido</button>
-        <button type="button" class="tab-btn" data-tab="loyalty">Fidelidade &amp; Recompensas</button>
-        <button type="button" class="tab-btn" data-tab="ops">Operação (Cozinha &amp; Matriz)</button>
-      </nav>
+      <div class="regional-trim" aria-hidden="true"></div>
     </header>
 
-    <main class="container">
+    <main class="container main-content">
       <!-- ABA 1: CARDÁPIO DINÂMICO -->
       <section id="tab-menu" class="tab-panel">
+        <!-- Faixa de apresentação regional -->
+        <section class="hero-band" id="heroBand" aria-label="Apresentação da casa">
+          <div class="hero-copy">
+            <p class="hero-kicker">Desde Casa Forte, Recife · Cozinha Regional de Retirada Rápida</p>
+            <h2 class="hero-title">Sabor nordestino feito na hora, no seu ritmo.</h2>
+            <p class="hero-lead">
+              Cuscuz no vapor, tapioca de goma fresca e café coado no pano. Escolha sua unidade para conferir o cardápio e a disponibilidade em tempo real.
+            </p>
+            <div class="hero-actions">
+              <a href="#menuGrid" class="btn btn-primary">Ver cardápio da unidade</a>
+              <span class="hero-note" id="heroUnitNote">Retirada estimada: 10–15 min</span>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img
+              src="assets/img/hero-cafe-nordeste.jpg"
+              alt="Mesa de café da manhã nordestino com cuscuz de carne de sol, tapioca e café passado na hora"
+              referrerpolicy="no-referrer"
+              onerror="this.parentElement.classList.add('img-fallback'); this.remove();"
+            />
+          </div>
+        </section>
+
+        <!-- Seletor de unidade -->
         <div class="unit-panel">
-          <div>
-            <label for="unitSelect"><strong>Unidade selecionada:</strong></label>
+          <div class="unit-selector-col">
+            <label for="unitSelect" class="field-label">Unidade de atendimento</label>
             <select id="unitSelect" class="form-control" aria-label="Selecionar unidade da rede"></select>
           </div>
           <div class="unit-meta" id="unitMeta"></div>
         </div>
 
         <!-- Campanhas e promoções -->
-        <section aria-label="Promoções e campanhas">
+        <section aria-label="Promoções e campanhas" class="campaigns-section">
+          <div class="section-heading-row">
+            <h2 class="section-title">Campanhas ativas</h2>
+            <span class="section-caption">Cupons aplicáveis diretamente no carrinho</span>
+          </div>
           <div class="campaigns-strip" id="campaignsStrip"></div>
         </section>
 
         <!-- Busca e categorias -->
         <div class="menu-controls">
-          <label for="searchInput" class="sr-only">Buscar no cardápio</label>
-          <input
-            type="search"
-            id="searchInput"
-            class="search-input"
-            placeholder="Buscar tapioca, cuscuz, bolo, suco..."
-          />
-          <div class="category-chips" id="categoryChips" role="tablist" aria-label="Categorias"></div>
+          <div class="search-wrap">
+            <label for="searchInput" class="sr-only">Buscar no cardápio</label>
+            <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8" />
+              <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Buscar tapioca, cuscuz, bolo de rolo, suco..."
+            />
+          </div>
+          <div class="category-chips" id="categoryChips" role="tablist" aria-label="Categorias do cardápio"></div>
         </div>
 
         <!-- Grid de produtos -->
@@ -84,10 +129,14 @@
       <!-- ABA 2: ACOMPANHAMENTO DE STATUS DO PEDIDO -->
       <section id="tab-status" class="tab-panel" hidden>
         <div class="section-card">
-          <h2>Acompanhamento do Pedido em Tempo Real</h2>
-          <p class="brand-sub">
-            Integração assíncrona entre Canal de Venda, Gateway de Pagamento Externo e Cozinha (KDS).
-          </p>
+          <div class="section-heading-row">
+            <div>
+              <h2 class="section-title">Acompanhamento do Pedido</h2>
+              <p class="section-sub">
+                Integração assíncrona entre canal de venda, gateway de pagamento externo e cozinha (KDS).
+              </p>
+            </div>
+          </div>
           <div id="activeOrderContainer"></div>
         </div>
       </section>
@@ -95,7 +144,14 @@
       <!-- ABA 3: PROGRAMA DE FIDELIDADE -->
       <section id="tab-loyalty" class="tab-panel" hidden>
         <div class="section-card">
-          <h2>Clube Raízes — Programa de Fidelização</h2>
+          <div class="section-heading-row">
+            <div>
+              <h2 class="section-title">Clube Raízes — Fidelidade &amp; Recompensas</h2>
+              <p class="section-sub">
+                Acúmulo transparente de pontos e benefícios progressivos mediante consentimento LGPD.
+              </p>
+            </div>
+          </div>
           <div id="loyaltyContainer"></div>
         </div>
       </section>
@@ -103,21 +159,38 @@
       <!-- ABA 4: OPERAÇÃO INTERNA (COZINHA / ATENDENTE / MATRIZ) -->
       <section id="tab-ops" class="tab-panel" hidden>
         <div class="section-card">
-          <h2>Visão Operacional — Cozinha (KDS) &amp; Auditoria da Matriz</h2>
-          <p class="brand-sub">
-            Demonstração da coerência entre canais de entrada, preparo local e rastreabilidade para a franqueadora.
-          </p>
+          <div class="section-heading-row">
+            <div>
+              <h2 class="section-title">Operação — Cozinha (KDS) &amp; Painel da Matriz</h2>
+              <p class="section-sub">
+                Fila unificada de pedidos por canal, acompanhamento consolidado por unidade e trilha de auditoria.
+              </p>
+            </div>
+          </div>
           <div id="opsContainer"></div>
         </div>
       </section>
     </main>
 
     <footer class="main-footer">
-      <div class="container">
-        Rede "Raízes do Nordeste" • Protótipo Funcional Front-End (Dados Mockados) • Conformidade LGPD (Lei nº 13.709/2018)
+      <div class="container footer-inner">
+        <span>Rede Raízes do Nordeste · Protótipo Front-End com Dados Mockados</span>
+        <span>Conformidade LGPD (Lei nº 13.709/2018)</span>
       </div>
     </footer>
   </div>
+
+  <!-- BARRA FIXA DE RESUMO DO CARRINHO (MOBILE / APP) -->
+  <div class="mobile-cart-bar" id="mobileCartBar" hidden>
+    <div class="mobile-cart-summary">
+      <strong id="mobileCartQty">0 itens</strong>
+      <span id="mobileCartTotal">R$ 0,00</span>
+    </div>
+    <button type="button" class="btn btn-primary" id="mobileOpenCartBtn">Ver pedido</button>
+  </div>
+
+  <!-- TOAST DE FEEDBACK -->
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- MODAL: CARRINHO & CHECKOUT DESACOPLADO -->
   <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
@@ -154,13 +227,13 @@
 
   <!-- BANNER INICIAL LGPD -->
   <div class="lgpd-banner" id="lgpdBanner" role="region" aria-label="Aviso de privacidade e LGPD">
-    <div>
-      <strong>Sua privacidade importa (LGPD):</strong> Usamos armazenamento local apenas para manter seu carrinho,
-      preferências de unidade e pontos de fidelidade. Nenhum dado de cartão é armazenado aqui.
+    <div class="lgpd-text">
+      <strong>Privacidade e LGPD:</strong> Utilizamos armazenamento local apenas para manter seu carrinho,
+      unidade escolhida e pontos de fidelidade. Dados de cartão nunca são armazenados aqui.
     </div>
     <div class="header-actions">
       <button type="button" class="btn btn-secondary" id="lgpdManageBtn">Gerenciar</button>
-      <button type="button" class="btn btn-primary" id="lgpdAcceptBtn">Aceitar e Continuar</button>
+      <button type="button" class="btn btn-primary" id="lgpdAcceptBtn">Aceitar</button>
     </div>
   </div>
 
