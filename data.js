@@ -85,6 +85,8 @@ window.RAIZES_DATA = {
       price: 24.90,
       prepTime: "10 min",
       seasonal: false,
+      icon: "🌽",
+      accent: "linear-gradient(135deg, #f3c677 0%, #d98a2b 100%)",
       description: "Flocão de milho hidratado no vapor com carne de sol desfiada na manteiga de garrafa e queijo coalho.",
       tag: "Mais pedido",
       availability: {
@@ -100,6 +102,8 @@ window.RAIZES_DATA = {
       price: 16.50,
       prepTime: "6 min",
       seasonal: false,
+      icon: "🫓",
+      accent: "linear-gradient(135deg, #f7e1b5 0%, #e2a856 100%)",
       description: "Goma fresca peneirada na hora, queijo coalho assado e fio de mel de engenho pernambucano.",
       tag: "Tradicional",
       availability: {
@@ -115,6 +119,8 @@ window.RAIZES_DATA = {
       price: 14.00,
       prepTime: "5 min",
       seasonal: false,
+      icon: "🥥",
+      accent: "linear-gradient(135deg, #e7efe9 0%, #9ac0ad 100%)",
       description: "Coco ralado na hora com leite condensado artesanal.",
       tag: "Doce",
       availability: {
@@ -130,6 +136,8 @@ window.RAIZES_DATA = {
       price: 29.90,
       prepTime: "14 min",
       seasonal: false,
+      icon: "🍲",
+      accent: "linear-gradient(135deg, #e9a385 0%, #b84a27 100%)",
       description: "Purê cremoso de macaxeira gratinado com charque acebolada e nata.",
       tag: "Cozinha Completa",
       availability: {
@@ -145,6 +153,8 @@ window.RAIZES_DATA = {
       price: 26.50,
       prepTime: "8 min",
       seasonal: false,
+      icon: "🥘",
+      accent: "linear-gradient(135deg, #df9d79 0%, #9b3e22 100%)",
       description: "Feijão de corda, arroz da terra, queijo coalho em cubos e cheiro-verde.",
       tag: "Rápido",
       availability: {
@@ -160,6 +170,8 @@ window.RAIZES_DATA = {
       price: 11.90,
       prepTime: "3 min",
       seasonal: false,
+      icon: "🍰",
+      accent: "linear-gradient(135deg, #f6d399 0%, #c97b32 100%)",
       description: "Receita original da Dona Francisca com coco ralado e crosta dourada.",
       tag: "Receita da Matriz",
       availability: {
@@ -175,6 +187,8 @@ window.RAIZES_DATA = {
       price: 13.50,
       prepTime: "2 min",
       seasonal: false,
+      icon: "🌀",
+      accent: "linear-gradient(135deg, #f3b5ab 0%, #b43c32 100%)",
       description: "Camadas finíssimas de massa amanteigada com goiabada cascão derretida.",
       tag: "Patrimônio PE",
       availability: {
@@ -190,6 +204,8 @@ window.RAIZES_DATA = {
       price: 15.00,
       prepTime: "5 min",
       seasonal: true,
+      icon: "🫔",
+      accent: "linear-gradient(135deg, #fde08d 0%, #c98618 100%)",
       description: "Milho verde ralado na hora, cozido na palha com toque de manteiga de garrafa.",
       tag: "Sazonal Junino",
       availability: {
@@ -205,6 +221,8 @@ window.RAIZES_DATA = {
       price: 13.90,
       prepTime: "4 min",
       seasonal: true,
+      icon: "🥣",
+      accent: "linear-gradient(135deg, #f8e4c1 0%, #d49642 100%)",
       description: "Milho verde cremoso com leite de coco fresco e canela polvilhada.",
       tag: "Sazonal Junino",
       availability: {
@@ -220,6 +238,8 @@ window.RAIZES_DATA = {
       price: 6.50,
       prepTime: "2 min",
       seasonal: false,
+      icon: "☕",
+      accent: "linear-gradient(135deg, #c6a58d 0%, #603b28 100%)",
       description: "Grãos selecionados do Brejo Pernambucano coados no pano.",
       tag: "Sempre fresco",
       availability: {
@@ -235,6 +255,8 @@ window.RAIZES_DATA = {
       price: 10.90,
       prepTime: "3 min",
       seasonal: false,
+      icon: "🍹",
+      accent: "linear-gradient(135deg, #fae078 0%, #e08d1a 100%)",
       description: "Polpa 100% fruta regional batida na hora com gelo.",
       tag: "Refrescante",
       availability: {
@@ -250,6 +272,8 @@ window.RAIZES_DATA = {
       price: 31.90,
       prepTime: "10 min",
       seasonal: false,
+      icon: "🍽️",
+      accent: "linear-gradient(135deg, #e79c6d 0%, #8f3518 100%)",
       description: "1 Cuscuz de Carne de Sol + 1 Fatia de Bolo de Macaxeira + 1 Café Passado ou Suco de Cajá.",
       tag: "Economia 15%",
       availability: {

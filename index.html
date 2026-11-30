@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rede Raízes do Nordeste — Pedido Multicanal</title>
+  <title>Rede Raízes do Nordeste — Sabor, Tradição e Pedido Multicanal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="channel-web">
@@ -12,12 +15,12 @@
     <div class="channel-bar" role="region" aria-label="Seletor de canal de atendimento">
       <div class="container channel-bar-inner">
         <div class="channel-switcher">
-          <span><strong>Canal ativo:</strong></span>
-          <button type="button" class="channel-btn active" data-channel="web">Web (Navegador)</button>
+          <span class="channel-label">Modo de Canal:</span>
+          <button type="button" class="channel-btn active" data-channel="web">Web</button>
           <button type="button" class="channel-btn" data-channel="app">App Mobile</button>
-          <button type="button" class="channel-btn" data-channel="totem">Totem Autoatendimento</button>
+          <button type="button" class="channel-btn" data-channel="totem">Totem Loja</button>
         </div>
-        <button type="button" class="channel-btn" id="openPrivacyBtn">Privacidade &amp; LGPD</button>
+        <button type="button" class="channel-btn channel-btn-privacy" id="openPrivacyBtn">Privacidade &amp; LGPD</button>
       </div>
     </div>
 
@@ -25,7 +28,14 @@
     <header class="main-header">
       <div class="container header-inner">
         <div class="brand">
-          <div class="brand-mark" aria-hidden="true">RN</div>
+          <div class="brand-mark" aria-hidden="true">
+            <!-- Ícone Sol do Sertão + Mandacaru estilizado -->
+            <svg viewBox="0 0 40 40" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="18" r="8" fill="#FFF7EB"/>
+              <path d="M20 4V8M20 28V32M6 18H10M30 18H34M10.1 8.1L12.9 10.9M27.1 25.1L29.9 27.9M29.9 8.1L27.1 10.9M12.9 25.1L10.1 27.9" stroke="#FFF7EB" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M10 34C13 30 27 30 30 34" stroke="#2B1D16" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
           <div>
             <h1 class="brand-title">Raízes do Nordeste</h1>
             <p class="brand-sub" id="channelSubtitle">Plataforma Web • Retirada Rápida (Pick-up)</p>
@@ -44,7 +54,7 @@
       <nav class="view-tabs container" aria-label="Seções do sistema">
         <button type="button" class="tab-btn active" data-tab="menu">Cardápio da Unidade</button>
         <button type="button" class="tab-btn" data-tab="status">Acompanhar Pedido</button>
-        <button type="button" class="tab-btn" data-tab="loyalty">Fidelidade &amp; Recompensas</button>
+        <button type="button" class="tab-btn" data-tab="loyalty">Clube Raízes</button>
         <button type="button" class="tab-btn" data-tab="ops">Operação (Cozinha &amp; Matriz)</button>
       </nav>
     </header>
@@ -52,16 +62,31 @@
     <main class="container">
       <!-- ABA 1: CARDÁPIO DINÂMICO -->
       <section id="tab-menu" class="tab-panel">
-        <div class="unit-panel">
-          <div>
-            <label for="unitSelect"><strong>Unidade selecionada:</strong></label>
-            <select id="unitSelect" class="form-control" aria-label="Selecionar unidade da rede"></select>
+        <!-- Hero Banner Nordestino -->
+        <section class="hero-nordeste" aria-label="Apresentação da rede">
+          <div class="hero-cordel-strip" aria-hidden="true"></div>
+          <div class="hero-content">
+            <span class="hero-eyebrow">De Recife para todo o Brasil • Desde 2020</span>
+            <h2 class="hero-title">O cheiro de cuscuz quente e café passado na hora, agora em um clique.</h2>
+            <p class="hero-desc">
+              Escolha a unidade mais próxima para ver o cardápio regional atualizado em tempo real, acumular pontos no Clube Raízes e retirar sem fila.
+            </p>
           </div>
-          <div class="unit-meta" id="unitMeta"></div>
-        </div>
+          <div class="unit-panel">
+            <div>
+              <label for="unitSelect"><strong>Escolha sua unidade:</strong></label>
+              <select id="unitSelect" class="form-control" aria-label="Selecionar unidade da rede"></select>
+            </div>
+            <div class="unit-meta" id="unitMeta"></div>
+          </div>
+        </section>
 
         <!-- Campanhas e promoções -->
         <section aria-label="Promoções e campanhas">
+          <div class="section-heading">
+            <h3>Destaques &amp; Campanhas da Semana</h3>
+            <span class="section-hint">Toque para aplicar no carrinho</span>
+          </div>
           <div class="campaigns-strip" id="campaignsStrip"></div>
         </section>
 
@@ -72,7 +97,7 @@
             type="search"
             id="searchInput"
             class="search-input"
-            placeholder="Buscar tapioca, cuscuz, bolo, suco..."
+            placeholder="Buscar tapioca, cuscuz, bolo de rolo, pamonha, suco de cajá..."
           />
           <div class="category-chips" id="categoryChips" role="tablist" aria-label="Categorias"></div>
         </div>
@@ -114,7 +139,7 @@
 
     <footer class="main-footer">
       <div class="container">
-        Rede "Raízes do Nordeste" • Protótipo Funcional Front-End (Dados Mockados) • Conformidade LGPD (Lei nº 13.709/2018)
+        <strong>Rede "Raízes do Nordeste"</strong> • Tradição em cada receita • Conformidade LGPD (Lei nº 13.709/2018)
       </div>
     </footer>
   </div>
