@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rede Raízes do Nordeste — Pedido Multicanal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="channel-web">
+  <div class="app-shell">
+    <!-- Barra superior de simulação multicanal (App / Web / Totem) -->
+    <div class="channel-bar" role="region" aria-label="Seletor de canal de atendimento">
+      <div class="container channel-bar-inner">
+        <div class="channel-switcher">
+          <span><strong>Canal ativo:</strong></span>
+          <button type="button" class="channel-btn active" data-channel="web">Web (Navegador)</button>
+          <button type="button" class="channel-btn" data-channel="app">App Mobile</button>
+          <button type="button" class="channel-btn" data-channel="totem">Totem Autoatendimento</button>
+        </div>
+        <button type="button" class="channel-btn" id="openPrivacyBtn">Privacidade &amp; LGPD</button>
+      </div>
+    </div>
+
+    <!-- Cabeçalho principal -->
+    <header class="main-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">RN</div>
+          <div>
+            <h1 class="brand-title">Raízes do Nordeste</h1>
+            <p class="brand-sub" id="channelSubtitle">Plataforma Web • Retirada Rápida (Pick-up)</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary" id="authBtn">Entrar / Cadastrar</button>
+          <button type="button" class="btn btn-primary" id="openCartBtn">
+            Carrinho <span class="badge-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Abas de navegação do ecossistema -->
+      <nav class="view-tabs container" aria-label="Seções do sistema">
+        <button type="button" class="tab-btn active" data-tab="menu">Cardápio da Unidade</button>
+        <button type="button" class="tab-btn" data-tab="status">Acompanhar Pedido</button>
+        <button type="button" class="tab-btn" data-tab="loyalty">Fidelidade &amp; Recompensas</button>
+        <button type="button" class="tab-btn" data-tab="ops">Operação (Cozinha &amp; Matriz)</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- ABA 1: CARDÁPIO DINÂMICO -->
+      <section id="tab-menu" class="tab-panel">
+        <div class="unit-panel">
+          <div>
+            <label for="unitSelect"><strong>Unidade selecionada:</strong></label>
+            <select id="unitSelect" class="form-control" aria-label="Selecionar unidade da rede"></select>
+          </div>
+          <div class="unit-meta" id="unitMeta"></div>
+        </div>
+
+        <!-- Campanhas e promoções -->
+        <section aria-label="Promoções e campanhas">
+          <div class="campaigns-strip" id="campaignsStrip"></div>
+        </section>
+
+        <!-- Busca e categorias -->
+        <div class="menu-controls">
+          <label for="searchInput" class="sr-only">Buscar no cardápio</label>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Buscar tapioca, cuscuz, bolo, suco..."
+          />
+          <div class="category-chips" id="categoryChips" role="tablist" aria-label="Categorias"></div>
+        </div>
+
+        <!-- Grid de produtos -->
+        <div class="menu-grid" id="menuGrid"></div>
+      </section>
+
+      <!-- ABA 2: ACOMPANHAMENTO DE STATUS DO PEDIDO -->
+      <section id="tab-status" class="tab-panel" hidden>
+        <div class="section-card">
+          <h2>Acompanhamento do Pedido em Tempo Real</h2>
+          <p class="brand-sub">
+            Integração assíncrona entre Canal de Venda, Gateway de Pagamento Externo e Cozinha (KDS).
+          </p>
+          <div id="activeOrderContainer"></div>
+        </div>
+      </section>
+
+      <!-- ABA 3: PROGRAMA DE FIDELIDADE -->
+      <section id="tab-loyalty" class="tab-panel" hidden>
+        <div class="section-card">
+          <h2>Clube Raízes — Programa de Fidelização</h2>
+          <div id="loyaltyContainer"></div>
+        </div>
+      </section>
+
+      <!-- ABA 4: OPERAÇÃO INTERNA (COZINHA / ATENDENTE / MATRIZ) -->
+      <section id="tab-ops" class="tab-panel" hidden>
+        <div class="section-card">
+          <h2>Visão Operacional — Cozinha (KDS) &amp; Auditoria da Matriz</h2>
+          <p class="brand-sub">
+            Demonstração da coerência entre canais de entrada, preparo local e rastreabilidade para a franqueadora.
+          </p>
+          <div id="opsContainer"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <div class="container">
+        Rede "Raízes do Nordeste" • Protótipo Funcional Front-End (Dados Mockados) • Conformidade LGPD (Lei nº 13.709/2018)
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL: CARRINHO & CHECKOUT DESACOPLADO -->
+  <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="cartModalTitle">Seu Pedido</h2>
+        <button type="button" class="btn btn-ghost" data-close="cartModal" aria-label="Fechar carrinho">Fechar</button>
+      </div>
+      <div id="cartBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CADASTRO / LOGIN COM CONSENTIMENTO LGPD -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="authModalTitle">Identificação do Cliente</h2>
+        <button type="button" class="btn btn-ghost" data-close="authModal" aria-label="Fechar janela">Fechar</button>
+      </div>
+      <div id="authBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CENTRAL DE PRIVACIDADE LGPD -->
+  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="privacyModalTitle">Central de Privacidade e LGPD</h2>
+        <button type="button" class="btn btn-ghost" data-close="privacyModal" aria-label="Fechar janela">Fechar</button>
+      </div>
+      <div id="privacyBody"></div>
+    </div>
+  </div>
+
+  <!-- BANNER INICIAL LGPD -->
+  <div class="lgpd-banner" id="lgpdBanner" role="region" aria-label="Aviso de privacidade e LGPD">
+    <div>
+      <strong>Sua privacidade importa (LGPD):</strong> Usamos armazenamento local apenas para manter seu carrinho,
+      preferências de unidade e pontos de fidelidade. Nenhum dado de cartão é armazenado aqui.
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-secondary" id="lgpdManageBtn">Gerenciar</button>
+      <button type="button" class="btn btn-primary" id="lgpdAcceptBtn">Aceitar e Continuar</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
